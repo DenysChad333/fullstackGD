@@ -4,19 +4,17 @@ const Statistics = (props) => {
   const { good, neutral, bad } = props
   const total = good + neutral + bad
 
-  const calc_avg = () => {
-    if (total === 0) {
-      return 0
-    }
-    return (good - bad) / total
+  if (total === 0) {
+    return (
+      <div>
+        <h1>statistics</h1>
+        <p>No feedback given</p>
+      </div>
+    )
   }
 
-  const calc_pos = () => {
-    if (total === 0) {
-      return 0
-    }
-    return (good / total) * 100
-  }
+  const average = (good - bad) / total
+  const positive = (good / total) * 100
 
   return (
     <div>
@@ -25,8 +23,8 @@ const Statistics = (props) => {
       <p>neutral {neutral}</p>
       <p>bad {bad}</p>
       <p>all {total}</p>
-      <p>average {calc_avg()}</p>
-      <p>positive {calc_pos()} %</p>
+      <p>average {average}</p>
+      <p>positive {positive} %</p>
     </div>
   )
 }
